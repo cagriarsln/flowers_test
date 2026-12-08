@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dijital Çiçek Bahçesi</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <main class="garden-stage">
+    <svg 
+      id="garden-svg" 
+      viewBox="0 0 1440 900" 
+      preserveAspectRatio="xMidYMax slice"
+      aria-label="Canlı dijital çiçek bahçesi"
+    >
+      <defs>
+        <!-- Arka ve ön zemin tepeleri için renk geçişleri -->
+        <linearGradient id="hill-back-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1d2d2a" />
+          <stop offset="100%" stop-color="#111b19" />
+        </linearGradient>
+
+        <linearGradient id="hill-front-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#162421" />
+          <stop offset="100%" stop-color="#0b1311" />
+        </linearGradient>
+
+        <!-- Gövde ve yaprak gradyanları -->
+        <linearGradient id="stem-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#2d4c3e" />
+          <stop offset="60%" stop-color="#4e7a5b" />
+          <stop offset="100%" stop-color="#76a379" />
+        </linearGradient>
+
+        <linearGradient id="leaf-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3b634d" />
+          <stop offset="100%" stop-color="#84b386" />
+        </linearGradient>
+
+        <!-- Papatya gradyanları -->
+        <linearGradient id="daisy-petal-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#e8d5c4" />
+          <stop offset="40%" stop-color="#fdf6ee" />
+          <stop offset="100%" stop-color="#ffffff" />
+        </linearGradient>
+
+        <radialGradient id="daisy-center-grad" cx="42%" cy="42%" r="58%">
+          <stop offset="0%" stop-color="#ffe082" />
+          <stop offset="65%" stop-color="#f4a242" />
+          <stop offset="100%" stop-color="#c96a1b" />
+        </radialGradient>
+
+        <!-- Lale 1: Pastel Şeftali / Mercan -->
+        <linearGradient id="tulip-peach-back" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#c96b59" />
+          <stop offset="100%" stop-color="#f2a68d" />
+        </linearGradient>
+        <linearGradient id="tulip-peach-front" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#e07a66" />
+          <stop offset="60%" stop-color="#f7b7a3" />
+          <stop offset="100%" stop-color="#ffe0d4" />
+        </linearGradient>
+
+        <!-- Lale 2: Pastel Pudra Gül -->
+        <linearGradient id="tulip-rose-back" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#a85570" />
+          <stop offset="100%" stop-color="#de8da6" />
+        </linearGradient>
+        <linearGradient id="tulip-rose-front" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#c46885" />
+          <stop offset="60%" stop-color="#eda4ba" />
+          <stop offset="100%" stop-color="#ffd9e4" />
+        </linearGradient>
+
+        <!-- Lavanta: Pastel Eflatun / Mor -->
+        <linearGradient id="lavender-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#6b5b95" />
+          <stop offset="60%" stop-color="#9b89c7" />
+          <stop offset="100%" stop-color="#d2c4f0" />
+        </linearGradient>
+
+        <!-- Polen / Işık Parçacığı Gradyanı -->
+        <radialGradient id="pollen-grad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.95" />
+          <stop offset="55%" stop-color="#f7d08a" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#f7d08a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Katman 1: Arka Tepe Silüeti -->
+      <path 
+        class="ground-layer"
+        fill="url(#hill-back-grad)" 
+        d="M 0,810 Q 360,760 750,800 T 1440,785 L 1440,900 L 0,900 Z" 
+      />
+
+      <!-- Katman 2: Çiçek Katmanları (Derinlik sırasına göre arkadan öne) -->
+      <g id="flowers-layer">
+        <g id="layer-back" class="depth-layer depth-layer--back"></g>
+        <g id="layer-mid" class="depth-layer depth-layer--mid"></g>
+        <g id="layer-front" class="depth-layer depth-layer--front"></g>
+      </g>
+
+      <!-- Katman 3: Havada Süzülen Polen Parçacıkları -->
+      <g id="particles-layer" aria-hidden="true"></g>
+
+      <!-- Katman 4: Ön Zemin -->
+      <path 
+        class="ground-layer"
+        fill="url(#hill-front-grad)" 
+        d="M 0,835 Q 480,865 960,820 T 1440,845 L 1440,900 L 0,900 Z" 
+      />
+    </svg>
+
+  <!-- Sağ Alt Kontrol Butonları -->
+    <div class="controls-bar">
+      <button id="audio-btn" class="control-btn" type="button" title="Sesi aç / kapat" aria-label="Sesi aç veya kapat">
+        <!-- Kapalı Ses İkonu (Başlangıç) -->
+        <svg id="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <!-- Açık Ses İkonu -->
+        <svg id="icon-unmuted" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </button>
+
+      <button id="replay-btn" class="control-btn" type="button" title="Büyümeyi yeniden izle" aria-label="Büyümeyi yeniden izle">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

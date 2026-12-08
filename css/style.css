@@ -1,0 +1,118 @@
+:root {
+  --sky-top: #131826;
+  --sky-mid: #1d283a;
+  --sky-horizon: #2c3a47;
+  --ambient-glow: rgba(244, 194, 168, 0.14);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  background: radial-gradient(
+      circle at 50% 75%,
+      var(--ambient-glow) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      var(--sky-top) 0%,
+      var(--sky-mid) 55%,
+      var(--sky-horizon) 100%
+    );
+}
+
+.garden-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#garden-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Derinlik Katmanları: Alan Derinliği Hissi */
+.depth-layer--back {
+  opacity: 0.62;
+  filter: blur(1.4px);
+}
+
+.depth-layer--mid {
+  opacity: 0.92;
+}
+
+.depth-layer--front {
+  opacity: 1;
+}
+
+/* Sağ Alt Kontrol Çubuğu */
+.controls-bar {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.control-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(19, 24, 38, 0.45);
+  backdrop-filter: blur(8px);
+  color: rgba(253, 246, 238, 0.78);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.control-btn:hover {
+  opacity: 1;
+  background: rgba(29, 40, 58, 0.78);
+  transform: scale(1.06);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.control-btn.is-active {
+  opacity: 1;
+  border-color: rgba(244, 194, 168, 0.55);
+  color: #ffe082;
+}
+
+.hidden {
+  display: none;
+}
+
+
+
+/* Hareket hassasiyeti olan kullanıcılar için erişilebilirlik desteği */
+@media (prefers-reduced-motion: reduce) {
+  .flower-stem,
+  .flower-leaf,
+  .flower-sepal,
+  .flower-petal,
+  .flower-center {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}
